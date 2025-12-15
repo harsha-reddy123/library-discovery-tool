@@ -6,7 +6,7 @@
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?logo=spring)](https://spring.io/projects/spring-boot)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-4169E1?logo=postgresql)](https://www.postgresql.org/)
 
-**🚀 Live Demo:** [library-comparision-tool.vercel.app](https://library-comparision-tool.vercel.app)
+**🚀 Live Demo:** coming soon..
 
 ---
 
@@ -20,6 +20,54 @@ IntelliLib aggregates data from multiple sources to help developers make informe
 - User authentication (Google OAuth + Email verification)
 - Project workspace to organize library collections
 - Advanced filtering by category, platform, stars, downloads
+
+---
+
+## Scoring Examples
+
+### Example 1: React (Grade A Library)
+
+**Input Parameters:**
+- githubStars: 220,000
+- dependentProjectsCount: 15,000,000
+- lastRepositoryReleaseDate: 5 days ago
+- githubForks: 45,000
+- isDeprecated: false
+- hasSecurityVulnerabilities: false
+- vulnerabilities: []
+
+**Calculated Scores:**
+- Popularity: 10.0 (max stars + max dependents)
+- Maintenance: 10.0 (very recent release)
+- Security: 10.0 (no vulnerabilities)
+- Community: 10.0 (high forks + dependents)
+- Quality: 10.0 (all factors positive)
+
+**Overall Score:** (10×0.25) + (10×0.20) + (10×0.25) + (10×0.15) + (10×0.15) = **10.0**
+**Quality Grade:** **A**
+
+---
+
+### Example 2: Lodash (Grade B Library)
+
+**Input Parameters:**
+- githubStars: 58,000
+- dependentProjectsCount: 120,000
+- lastRepositoryReleaseDate: 45 days ago
+- githubForks: 7,000
+- isDeprecated: false
+- hasSecurityVulnerabilities: true
+- vulnerabilities: [1 MEDIUM]
+
+**Calculated Scores:**
+- Popularity: ~8.5 (high stars/dependents, penalty for vulnerability)
+- Maintenance: ~8.0 (recent but not very recent)
+- Security: 9.0 (10.0 - 1.0 for MEDIUM)
+- Community: ~9.0 (good forks + dependents)
+- Quality: ~7.5 (stars good, maintained, but has vulnerability)
+
+**Overall Score:** (8.5×0.25) + (8×0.20) + (9×0.25) + (9×0.15) + (7.5×0.15) = **8.5**
+**Quality Grade:** **B**
 
 ---
 
@@ -211,21 +259,19 @@ library-comparison-tool/
 
 ---
 
-## Deployment
+## Deployment (Planned)
 
-### Backend (Railway)
+### Backend 
 1. Connect GitHub repository
 2. Set environment variables in Railway dashboard
 3. Railway auto-detects Spring Boot and deploys
 4. PostgreSQL database auto-provisioned
 
-### Frontend (Vercel)
+### Frontend
 1. Connect GitHub repository
 2. Build command: `cd frontend/library-search-frontend && npm install && npm run build`
 3. Output directory: `frontend/library-search-frontend/build`
 4. Configure environment variables
-
-See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for detailed instructions.
 
 ---
 
@@ -235,8 +281,6 @@ See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for detailed instructions.
 - **Debouncing**: 500ms delay prevents excessive API calls
 - **Database indexes**: Optimize LIKE queries on library names
 - **Scalability**: Current capacity handles 10,000+ libraries efficiently
-
-See [SEARCH_EFFICIENCY_ANALYSIS.md](./SEARCH_EFFICIENCY_ANALYSIS.md) for analysis.
 
 ---
 
@@ -279,16 +323,6 @@ python fast_bulk_load.py   # Loads ~3200 libraries in 10 minutes
 - Library version history tracking
 - Community reviews and ratings
 - Dark mode theme
-
----
-
-## Additional Documentation
-
-- [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) - Deployment instructions
-- [SEARCH_EFFICIENCY_ANALYSIS.md](./SEARCH_EFFICIENCY_ANALYSIS.md) - Performance analysis
-- [DATABASE_SCHEMA.md](./DATABASE_SCHEMA.md) - Database schema
-- [COMPARISON_ENGINE_PARAMETERS.md](./COMPARISON_ENGINE_PARAMETERS.md) - Scoring algorithms
-- [PROJECT_DOCUMENTATION.md](./PROJECT_DOCUMENTATION.md) - Detailed project docs
 
 ---
 
